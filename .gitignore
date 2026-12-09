@@ -44,3 +44,12 @@ packages/sdk/dist/
 packages/sdk/build/
 packages/sdk/*.tgz
 examples/rental-check/app.bundle.js
+
+# demo video (video/): renders and HyperFrames working files stay local; the music stays out of git until its source
+# and licence are known (assets/music.mp3 is the builder's copy)
+video/out/
+video/.hyperframes/
+video/node_modules/
+video/assets/audio/music*
+assets/music.mp3
+video/*.traineddata

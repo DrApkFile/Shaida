@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s05-phone { left: 750px; top: 40px; width: 420px; height: 909px; }
+    #s05-phone .cam { transform-origin: 210px 500px; }
+    #s05-phone video { position: absolute; left: 0; top: 0; width: 420px; height: 909px; }
+    #s05-fast { left: 1210px; top: 70px; }
+  </style>
+  <!-- S5: Ada (demo) builds a proof link on the live site, recorded 9 Dec 2026 (video/capture/CAPTURES.md): one
+       recording cut in three. 0–12.4 s at 1×; the build (34 s, of which proving 20.5 s) at 5×, labelled; Link ready at
+       1×. The reader-code field is drawn as dots by the capture (the code is never painted). -->
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div id="s05-phone" class="shot">
+      <div class="cam" id="s05-cam">
+        <video id="s05-a" class="clip" data-start="0" data-duration="12.4" data-media-start="0" muted playsinline src="assets/live/s5-prove.mp4"></video>
+        <video id="s05-b" class="clip" data-start="12.4" data-duration="6.8" data-media-start="12.4" data-playback-rate="5" muted playsinline src="assets/live/s5-prove.mp4"></video>
+        <video id="s05-c" class="clip" data-start="19.2" data-duration="5.8" data-media-start="46.4" muted playsinline src="assets/live/s5-prove.mp4"></video>
+      </div>
+    </div>
+    <div id="s05-fast" class="badge sh clip" data-start="12.4" data-duration="6.8">Proving in the browser · sped up 5×</div>
+    <svg id="s05-cur" class="cursor" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#0d0d0c" stroke="#fffdf9" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <div id="s05-rip" class="ripple"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Clicks from the recording (CSS px of the 390-wide page × 420/390, plus the card's offset 750, 40).
+    const k = 420 / 390, ox = 750, oy = 40;
+    const clicks = [
+      { t: 4.344, x: 195, y: 422.1 },   // At least
+      { t: 6.015, x: 195, y: 422.1 },   // Reader's name
+      { t: 7.597, x: 195, y: 554.6 },   // Reader's code (drawn as dots)
+      { t: 12.101, x: 195, y: 723.1 },  // Build proof link
+    ].map((c) => ({ t: c.t, x: ox + c.x * k, y: oy + c.y * k }));
+    // Push in on the form while she types (3.6–11.6 s): clicks inside it are drawn where the zoomed page puts them.
+    const Z = { s: 1.35, ox: ox + 210, oy: oy + 500, from: 3.6, to: 11.6 };
+    for (const c of clicks) if (c.t > Z.from && c.t < Z.to) { c.x = Z.ox + (c.x - Z.ox) * Z.s; c.y = Z.oy + (c.y - Z.oy) * Z.s; }
+    tl.set("#s05-cam", { transformOrigin: "210px 500px" }, 0);
+    tl.fromTo("#s05-cam", { scale: 1 }, { scale: Z.s, duration: 0.6, ease: "power2.inOut", immediateRender: false }, Z.from - 0.6);
+    tl.to("#s05-cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, Z.to);
+    tl.set("#s05-cur", { x: 1240, y: 760, opacity: 0 }, 0);
+    tl.to("#s05-cur", { opacity: 1, duration: 0.2 }, 2.6);
+    let prev = 2.8;
+    for (const c of clicks) {
+      const d = Math.min(0.8, c.t - prev - 0.1);
+      tl.to("#s05-cur", { x: c.x, y: c.y, duration: d, ease: "power2.inOut" }, c.t - d - 0.05);
+      tl.to("#s05-cur", { scale: 0.85, duration: 0.06, yoyo: true, repeat: 1 }, c.t - 0.03);
+      tl.set("#s05-rip", { x: c.x, y: c.y }, c.t);
+      tl.fromTo("#s05-rip", { scale: 0.2, opacity: 0.6 }, { scale: 1.6, opacity: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, c.t);
+      prev = c.t;
+    }
+    tl.to("#s05-cur", { x: 1300, y: 900, opacity: 0, duration: 0.5, ease: "power2.in" }, 13.0);
+    tl.fromTo("#s05-fast", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 12.45);
+    // Link ready (at 20.6 s): push in on its "Proving 20.5 s in this browser" row
+    tl.set("#s05-cam", { transformOrigin: "210px 420px" }, 21.3);
+    tl.to("#s05-cam", { scale: 1.7, duration: 0.9, ease: "power2.inOut" }, 21.4);
+    tl.to("#s05-cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 24.4);
+    window.__timelines["s05"] = tl;
+  </script>
+</template>

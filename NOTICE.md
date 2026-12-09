@@ -72,6 +72,18 @@ over the Hermez phase 1 `powersOfTau28_hez_final_17.ptau` (blake2b-checked). Rec
 - Shaida's mark and wordmark (`web/public/brand/`) and line icons (`web/src/components/Icons.tsx`) were drawn for this
   repo (MIT).
 
+## Demo video (`video/`)
+- [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache License 2.0, (c) HeyGen), CLI 0.10.28 run with
+  `npx`, not vendored: renders `video/` (HTML compositions) to MP4. The project skeleton (`video/CLAUDE.md`,
+  `AGENTS.md`, `hyperframes.json`, `meta.json`, `package.json`) comes from `hyperframes init`.
+- GSAP 3.15.0 (GreenSock standard licence, free to use), loaded by the compositions from jsDelivr at render time, not
+  copied.
+- tesseract.js 5 (Apache License 2.0), a dev dependency of `video/` for the reader-code frame check; not shipped.
+- Inter Tight (SIL Open Font License 1.1, (c) The Inter Tight Project Authors): the latin variable font file from Google
+  Fonts, copied to `video/assets/fonts/` for the captions and end card.
+- The click sound is synthesised with FFmpeg (`aevalsrc`); no sound file is downloaded.
+- The music (`assets/music.mp3`) is not in the repository: its source and licence are not recorded yet.
+
 ## JavaScript packages (direct dependencies)
 
 | Package | Version | License | Used in |

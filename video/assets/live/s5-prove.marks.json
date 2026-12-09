@@ -1,0 +1,45 @@
+{
+ "seconds": 52.097,
+ "marks": [
+  {
+   "t": 4.344,
+   "kind": "click",
+   "label": "at least",
+   "x": 195,
+   "y": 422.09375,
+   "w": 316,
+   "h": 48
+  },
+  {
+   "t": 6.015,
+   "kind": "click",
+   "label": "reader name",
+   "x": 195,
+   "y": 422.09375,
+   "w": 316,
+   "h": 48
+  },
+  {
+   "t": 7.597,
+   "kind": "click",
+   "label": "reader code",
+   "x": 195,
+   "y": 554.59375,
+   "w": 316,
+   "h": 48
+  },
+  {
+   "t": 12.101,
+   "kind": "click",
+   "label": "build proof link",
+   "x": 195,
+   "y": 723.09375,
+   "w": 316,
+   "h": 56
+  },
+  {
+   "t": 47.789,
+   "kind": "linkReady"
+  }
+ ]
+}

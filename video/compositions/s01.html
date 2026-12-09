@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s01-title { position: absolute; left: 0; right: 0; bottom: 120px; display: flex; justify-content: center; }
+    #s01-title .card { background: rgb(255 253 249 / 0.94); border-radius: 28px; padding: 28px 48px; box-shadow: var(--shadow-lift); font-size: 58px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; text-align: center; }
+    #s01-title .w { display: inline-block; }
+    #s01-title .accent { color: var(--sage-700); }
+  </style>
+  <!-- S1: the live landing page (https://shaida.onrender.com, captured 9 Dec 2026), with the title. -->
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+    <div id="s01-cam" class="cam">
+      <img id="s01-landing" class="clip" data-start="0" data-duration="10" src="assets/live/landing-top.png" style="position:absolute;left:0;top:0;width:1920px;height:1080px" alt="Shaida landing page, live" />
+    </div>
+    <div id="s01-title" class="clip sh" data-start="0" data-duration="10">
+      <div class="card"><span class="w">Shaida</span> <span class="w">—</span> <span class="w">private,</span> <span class="w accent">vouched</span> <span class="w">income</span> <span class="w">proofs</span> <span class="w">on</span> <span class="w">Aevum</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s01-cam", { scale: 1 }, { scale: 1.035, duration: 10, ease: "none", transformOrigin: "30% 35%" }, 0);
+    tl.fromTo("#s01-title .card", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.6);
+    tl.fromTo("#s01-title .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067 }, 0.7);
+    tl.to("#s01-title .card", { opacity: 0, filter: "blur(6px)", duration: 0.25, ease: "power2.in" }, 9.5);
+    window.__timelines["s01"] = tl;
+  </script>
+</template>

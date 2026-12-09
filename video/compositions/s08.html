@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s08-cam video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s08-rate { right: 40px; top: 150px; font-size: 28px; padding: 6px 16px; }
+  </style>
+  <!-- S8: the underwriting bot on the live site, recorded 9 Dec 2026 with recording off on the server (nothing sent):
+       the README's sample link, rent-check → APPROVE, revenue-credit → DECLINE with its reasons. Shown at 1.3×. -->
+  <div id="root" data-composition-id="s08" data-width="1920" data-height="1080">
+    <div id="s08-cam" class="cam">
+      <video id="s08-v" class="clip" data-start="0" data-duration="13" data-media-start="0.6" data-playback-rate="1.3" muted playsinline src="assets/live/s8-bot.mp4"></video>
+    </div>
+    <div id="s08-rate" class="label sh clip" data-start="0" data-duration="13">shown at 1.3×</div>
+    <svg id="s08-cur" class="cursor" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#0d0d0c" stroke="#fffdf9" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <div id="s08-rip" class="ripple"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const at = (m) => (m - 0.6) / 1.3; // recording time → scene time
+    const clicks = [
+      { t: at(1.838), x: 960, y: 821.5 },   // Ask the bot (rent-check)
+      { t: at(8.884), x: 460.1, y: 539.8 }, // Revenue-based credit
+      { t: at(10.6), x: 960, y: 821.5 },    // Ask the bot (revenue-credit)
+    ];
+    tl.set("#s08-cur", { x: 1300, y: 960, opacity: 0 }, 0);
+    tl.to("#s08-cur", { opacity: 1, duration: 0.15 }, 0);
+    tl.to("#s08-cur", { x: clicks[0].x, y: clicks[0].y, duration: 0.7, ease: "power2.inOut" }, clicks[0].t - 0.75);
+    tl.to("#s08-cur", { opacity: 0, duration: 0.2 }, 1.6);
+    tl.to("#s08-cur", { opacity: 1, duration: 0.2 }, 5.4);
+    tl.to("#s08-cur", { x: clicks[1].x, y: clicks[1].y, duration: 0.7, ease: "power2.inOut" }, clicks[1].t - 0.75);
+    tl.to("#s08-cur", { x: clicks[2].x, y: clicks[2].y, duration: 0.6, ease: "power2.inOut" }, clicks[2].t - 0.65);
+    tl.to("#s08-cur", { opacity: 0, duration: 0.2 }, 8.4);
+    for (const c of clicks) {
+      tl.to("#s08-cur", { scale: 0.85, duration: 0.06, yoyo: true, repeat: 1 }, c.t - 0.03);
+      tl.set("#s08-rip", { x: c.x, y: c.y }, c.t);
+      tl.fromTo("#s08-rip", { scale: 0.2, opacity: 0.6 }, { scale: 1.6, opacity: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, c.t);
+    }
+    // APPROVE (decision at 2.9 s), then DECLINE with its reasons (9.9 s)
+    tl.set("#s08-cam", { transformOrigin: "60px 380px" }, 3.2);
+    tl.fromTo("#s08-cam", { scale: 1 }, { scale: 1.5, duration: 0.7, ease: "power2.inOut", immediateRender: false }, 3.3);
+    tl.to("#s08-cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 5.6);
+    tl.set("#s08-cam", { transformOrigin: "40px 400px" }, 10.3);
+    tl.to("#s08-cam", { scale: 1.45, duration: 0.7, ease: "power2.inOut" }, 10.4);
+    window.__timelines["s08"] = tl;
+  </script>
+</template>

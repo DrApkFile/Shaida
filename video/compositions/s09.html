@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s09-code { position: absolute; left: 80px; top: 70px; width: 1760px; height: 520px; background: #262624; color: #fbf6ef; border-radius: 28px; padding: 26px 34px; box-shadow: var(--shadow-lift); }
+    #s09-code .file { font-size: 20px; color: rgb(251 246 239 / 0.6); margin-bottom: 14px; }
+    #s09-code .ln { display: flex; font-size: 16.5px; line-height: 1.5; }
+    #s09-code .no { width: 38px; flex: none; color: rgb(251 246 239 / 0.4); }
+    #s09-code .tx { white-space: pre-wrap; word-break: break-all; }
+    #s09-term { position: absolute; left: 80px; top: 620px; width: 1760px; height: 300px; background: #0d0d0c; color: #fbf6ef; border-radius: 28px; padding: 30px 36px; font-size: 24px; line-height: 1.6; box-shadow: var(--shadow-lift); }
+    #s09-term .cam { position: relative; inset: auto; transform-origin: 0 0; }
+    .s09-line { white-space: pre; }
+    .s09-prompt { color: var(--lemon-500); }
+    .s09-valid { color: #7fd6a0; white-space: pre-wrap; }
+    .s09-dim { color: rgb(251 246 239 / 0.55); }
+  </style>
+  <!-- S9: the real 13-line example (examples/verify-node.mjs) and the real terminal output of installing shaida-sdk
+       from npm and running it on run 1's link, recorded 9 Dec 2026 (video/capture/sdk-run-2026-12-09.txt). The text is
+       the run's, character for character; the npm wait (12 s) is cut. The two files were inlined here by a one-off script; edit them in sync. -->
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div id="s09-code" class="mono clip" data-start="0" data-duration="7">
+      <div class="file">examples/verify-node.mjs · 13 lines</div>
+          <div class="ln"><span class="no">1</span><span class="tx">// Verify a Shaida income proof link from Node, talking only to the Aevum RPC: node verify-node.mjs "&lt;link&gt;" "&lt;reader&gt;"</span></div>
+          <div class="ln"><span class="no">2</span><span class="tx">// Optional: RPC_URL (another endpoint you trust), SHAIDA_NETWORK (a custom local network as JSON, e.g. the fork fixture).</span></div>
+          <div class="ln"><span class="no">3</span><span class="tx">import { verifyIncomeLink } from "shaida-sdk";</span></div>
+          <div class="ln"><span class="no">4</span><span class="tx"></span></div>
+          <div class="ln"><span class="no">5</span><span class="tx">const [link, readerName] = process.argv.slice(2);</span></div>
+          <div class="ln"><span class="no">6</span><span class="tx">if (!link || !readerName) { console.error('usage: node verify-node.mjs "&lt;link&gt;" "&lt;reader name&gt;"'); process.exit(2); }</span></div>
+          <div class="ln"><span class="no">7</span><span class="tx">const network = process.env.SHAIDA_NETWORK ? JSON.parse(process.env.SHAIDA_NETWORK, (k, v) =&gt; (k === "fromBlock" ? BigInt(v) : v)) : "aevum-testnet";</span></div>
+          <div class="ln"><span class="no">8</span><span class="tx">const v = await verifyIncomeLink(link, { readerName, network, ...(process.env.RPC_URL ? { rpcUrl: process.env.RPC_URL } : {}) });</span></div>
+          <div class="ln"><span class="no">9</span><span class="tx">const day = (d) =&gt; d.toISOString().slice(0, 10);</span></div>
+          <div class="ln"><span class="no">10</span><span class="tx">if (v.status === "VALID") {</span></div>
+          <div class="ln"><span class="no">11</span><span class="tx">  console.log(`VALID: at least ${Number(v.threshold) / 1e6} tUSD8 from ${v.count} payments, ${day(v.from)} to ${day(v.to)}; expires ${v.expiry.toISOString()} (${v.network}, block ${v.block})`);</span></div>
+          <div class="ln"><span class="no">12</span><span class="tx">} else console.log(`${v.status} ${v.code}: ${v.message}`);</span></div>
+          <div class="ln"><span class="no">13</span><span class="tx">process.exit(v.status === "VALID" ? 0 : 1);</span></div>
+    </div>
+    <div id="s09-term" class="mono clip" data-start="0" data-duration="7">
+      <div class="cam" id="s09-term-cam">
+        <div class="s09-line" id="s09-l1"><span class="s09-prompt">$ </span><span id="s09-t1">npm i shaida-sdk --ignore-scripts --no-audit --no-fund</span></div>
+        <div class="s09-line s09-dim" id="s09-l2">added 38 packages in 12s</div>
+        <div class="s09-line" id="s09-l3"><span class="s09-prompt">$ </span><span id="s09-t3">node verify-node.mjs "/v#eyJ2Ijox…" "Landlord Bola"</span></div>
+        <div class="s09-valid" id="s09-l4">VALID: at least 3 tUSD8 from 3 payments, 2026-11-22 to 2026-11-22; expires 2026-12-22T10:51:58.000Z (aevum-testnet, block 5294969)</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s09-term", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.0);
+    tl.fromTo("#s09-code", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.1);
+    tl.fromTo("#s09-term-cam", { scale: 1 }, { scale: 1.45, duration: 0.5, ease: "power2.inOut" }, 0.2);
+    tl.fromTo("#s09-t1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.9, ease: "steps(54)" }, 0.4);
+    tl.fromTo("#s09-l2", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 1.6);
+    tl.to("#s09-term-cam", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 1.9);
+    tl.fromTo("#s09-l3", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 2.3);
+    tl.fromTo("#s09-t3", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "steps(51)" }, 2.3);
+    tl.fromTo("#s09-l4", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 3.3);
+    window.__timelines["s09"] = tl;
+  </script>
+</template>

@@ -1,0 +1,19 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+  </style>
+  <!-- S2: the live landing page scrolled top to bottom (full-page capture, 2560 × 4664 at 2×, shown at 1920 wide). -->
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+    <div id="s02-page" style="position:absolute;left:0;top:0;width:1920px">
+      <img id="s02-landing" class="clip" data-start="0" data-duration="12" src="assets/live/landing-full.png" style="display:block;width:1920px;height:auto" alt="Shaida landing page, full" />
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // 4664 px at 2× is 3498 px at 1920 wide: two stops, then the end of the page.
+    tl.fromTo("#s02-page", { y: 0 }, { y: -1000, duration: 3.2, ease: "power2.inOut" }, 0.4);
+    tl.to("#s02-page", { y: -1900, duration: 3.2, ease: "power2.inOut" }, 4.4);
+    tl.to("#s02-page", { y: -2418, duration: 2.6, ease: "power2.inOut" }, 8.4);
+    window.__timelines["s02"] = tl;
+  </script>
+</template>

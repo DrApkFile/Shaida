@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s07-shared { left: 750px; top: 40px; width: 420px; height: 909px; }
+    #s07-revoking, #s07-revoked { left: 612px; top: 220px; width: 695px; height: 496px; }
+    #s07-bola { left: 41px; top: 170px; width: 1838px; height: 672px; }
+    #s07-bola .cam { transform-origin: 40px 300px; }
+  </style>
+  <!-- S7: Ada's Shared proofs on the live site today (the new link and its Revoke button; NOT pressed: the video sends no
+       transaction), then the live revoke of 26 Nov 2026 (evidence/revoke-live-44005/05–07, tx 0x920fd1f6…, block
+       4139250): Revoking…, Revoked in block, Bola's page REVOKED. -->
+  <div id="root" data-composition-id="s07" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div id="s07-a" class="clip" data-start="0" data-duration="3.6">
+      <div id="s07-shared" class="shot"><img src="assets/live/ada-shared.png" style="width:420px;height:909px" alt="Shared proofs: the new link with Revoke" /></div>
+    </div>
+    <div id="s07-b" class="clip" data-start="3.6" data-duration="1.7">
+      <div id="s07-revoking" class="shot"><img src="assets/stills/05-ada-revoking.png" style="width:695px;height:496px" alt="Revoking… (26 Nov 2026)" /></div>
+    </div>
+    <div id="s07-c" class="clip" data-start="5.3" data-duration="1.7">
+      <div id="s07-revoked" class="shot"><img src="assets/stills/06-ada-revoked-in-block.png" style="width:695px;height:496px" alt="Revoked in block 4139250" /></div>
+    </div>
+    <div id="s07-d" class="clip" data-start="7" data-duration="5">
+      <div id="s07-bola" class="shot"><div class="cam" id="s07-bola-cam"><img src="assets/stills/07-bola-revoked.png" style="width:1838px;height:672px" alt="Bola's /v: REVOKED" /></div></div>
+    </div>
+    <svg id="s07-cur" class="cursor" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#0d0d0c" stroke="#fffdf9" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s07-shared", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+    // the Revoke button: CSS box (131.7, 714.5, 75 × 36) on the 390-wide page → card px × 420/390 + (750, 40)
+    tl.set("#s07-cur", { x: 1260, y: 700, opacity: 0 }, 0);
+    tl.to("#s07-cur", { opacity: 1, duration: 0.2 }, 1.2);
+    tl.to("#s07-cur", { x: 750 + 169.2 * 420 / 390, y: 40 + 732.5 * 420 / 390, duration: 1.1, ease: "power2.inOut" }, 1.5);
+    tl.to("#s07-cur", { opacity: 0, duration: 0.15 }, 3.4);
+    tl.to("#s07-shared", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 3.42);
+    tl.fromTo("#s07-revoking", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 3.6);
+    tl.fromTo("#s07-bola", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 7.0);
+    tl.fromTo("#s07-bola-cam", { scale: 1 }, { scale: 1.5, duration: 0.9, ease: "power2.inOut" }, 8.0);
+    window.__timelines["s07"] = tl;
+  </script>
+</template>

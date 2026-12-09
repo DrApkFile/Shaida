@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s10-card { position: absolute; left: 0; right: 0; top: 230px; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; }
+    #s10-mark { width: 520px; height: auto; }
+    #s10-tag { font-size: 64px; font-weight: 500; letter-spacing: -0.035em; line-height: 1; }
+    #s10-links { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; font-size: 38px; font-weight: 500; }
+    #s10-links .k { color: var(--ink-60); font-weight: 400; }
+    #s10-fine { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-size: 22px; color: var(--ink-60); }
+  </style>
+  <!-- S10: end card in Shaida's tokens and type (DESIGN.md), with the wordmark from web/public/brand. -->
+  <div id="root" data-composition-id="s10" data-width="1920" data-height="1080">
+    <div class="bg"></div>
+    <div id="s10-card" class="sh clip" data-start="0" data-duration="8">
+      <img id="s10-mark" src="assets/stills/shaida-wordmark.svg" alt="shaida" />
+      <div id="s10-tag">Get paid privately. Prove you earn enough.</div>
+      <div id="s10-links">
+        <div id="s10-l1"><span class="k">Live</span> shaida.onrender.com</div>
+        <div id="s10-l2"><span class="k">Code</span> github.com/DrApkFile/Shaida</div>
+        <div id="s10-l3"><span class="k">Limits</span> LIMITS.md</div>
+      </div>
+    </div>
+    <div id="s10-fine" class="sh clip" data-start="0" data-duration="8">Demo personas · Aevum testnet 44005 · Built on Gloam (MIT) and the Aevum Starter Kit (MIT) · Video made with HyperFrames (Apache 2.0)</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s10-mark", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0.2);
+    tl.fromTo("#s10-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0.6);
+    tl.fromTo(["#s10-l1", "#s10-l2", "#s10-l3"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.12 }, 1.2);
+    tl.fromTo("#s10-fine", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.8);
+    window.__timelines["s10"] = tl;
+  </script>
+</template>

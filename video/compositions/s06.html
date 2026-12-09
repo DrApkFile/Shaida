@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s06-cam video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #s06-mask { left: 1500px; top: 382px; font-size: 28px; padding: 6px 16px; }
+  </style>
+  <!-- S6: Bola (demo) opens Ada's new link on /v, live, recorded 9 Dec 2026 (video/capture/CAPTURES.md), at 1×: name,
+       code (drawn as dots), Verify → VALID, Check on-chain → IncomeVerifier.check passed. Nothing was sent. -->
+  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
+    <div id="s06-cam" class="cam">
+      <video id="s06-v" class="clip" data-start="0" data-duration="18" data-media-start="0" muted playsinline src="assets/live/s6-verify.mp4"></video>
+    </div>
+    <div id="s06-mask" class="label sh clip" data-start="2.3" data-duration="5.6">code masked</div>
+    <svg id="s06-cur" class="cursor" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#0d0d0c" stroke="#fffdf9" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <div id="s06-rip" class="ripple"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const k = 1.5; // 1280-wide page → 1920
+    const clicks = [
+      { t: 1.136, x: 640, y: 155.4 },  // name
+      { t: 2.534, x: 640, y: 272.4 },  // reader code
+      { t: 4.544, x: 640, y: 367.9 },  // Verify
+      { t: 12.753, x: 128.3, y: 360 }, // Check on-chain
+    ].map((c) => ({ t: c.t, x: c.x * k, y: c.y * k }));
+    tl.set("#s06-cur", { x: 1500, y: 700, opacity: 0 }, 0);
+    tl.to("#s06-cur", { opacity: 1, duration: 0.15 }, 0.1);
+    let prev = 0.2;
+    for (const c of clicks) {
+      const d = Math.min(0.8, c.t - prev - 0.1);
+      tl.to("#s06-cur", { x: c.x, y: c.y, duration: d, ease: "power2.inOut" }, c.t - d - 0.05);
+      tl.to("#s06-cur", { scale: 0.85, duration: 0.06, yoyo: true, repeat: 1 }, c.t - 0.03);
+      tl.set("#s06-rip", { x: c.x, y: c.y }, c.t);
+      tl.fromTo("#s06-rip", { scale: 0.2, opacity: 0.6 }, { scale: 1.6, opacity: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, c.t);
+      prev = c.t;
+    }
+    tl.to("#s06-cur", { opacity: 0, duration: 0.2 }, 5.2);
+    tl.to("#s06-cur", { opacity: 1, duration: 0.2 }, 11.6);
+    tl.to("#s06-cur", { opacity: 0, duration: 0.2 }, 13.4);
+    // VALID
+    tl.set("#s06-cam", { transformOrigin: "20px 90px" }, 10.05);
+    tl.fromTo("#s06-cam", { scale: 1 }, { scale: 1.6, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 10.1);
+    tl.to("#s06-cam", { scale: 1, duration: 0.45, ease: "power2.inOut" }, 11.9);
+    // the on-chain check line
+    tl.set("#s06-cam", { transformOrigin: "30px 760px" }, 14.9);
+    tl.to("#s06-cam", { scale: 1.55, duration: 0.8, ease: "power2.inOut" }, 15.0);
+    window.__timelines["s06"] = tl;
+  </script>
+</template>

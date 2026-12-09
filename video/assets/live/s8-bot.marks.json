@@ -1,0 +1,40 @@
+{
+ "seconds": 17.736,
+ "marks": [
+  {
+   "t": 1.838,
+   "kind": "click",
+   "label": "ask (rent-check)",
+   "x": 640,
+   "y": 547.6875,
+   "w": 1166,
+   "h": 56
+  },
+  {
+   "t": 4.43,
+   "kind": "decision1"
+  },
+  {
+   "t": 8.884,
+   "kind": "click",
+   "label": "revenue-credit",
+   "x": 306.7421875,
+   "y": 359.890625,
+   "w": 197.109375,
+   "h": 36
+  },
+  {
+   "t": 10.6,
+   "kind": "click",
+   "label": "ask (revenue-credit)",
+   "x": 640,
+   "y": 547.6875,
+   "w": 1166,
+   "h": 56
+  },
+  {
+   "t": 13.527,
+   "kind": "decision2"
+  }
+ ]
+}

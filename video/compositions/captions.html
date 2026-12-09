@@ -1,0 +1,108 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 0; right: 0; bottom: 92px; text-align: center; }
+    .cap .in { display: inline-block; font-size: 44px; font-weight: 500; letter-spacing: -0.02em; color: var(--paper); background: rgb(13 13 12 / 0.84); border-radius: 9999px; padding: 14px 34px; }
+    .src { position: absolute; left: 36px; bottom: 26px; }
+    .src .in, #cap-demo .in { display: inline-block; font-size: 22px; font-weight: 500; color: var(--ink-60); background: rgb(255 253 249 / 0.9); border: 1px solid var(--ink-12); border-radius: 9999px; padding: 7px 16px; }
+    #cap-demo { position: absolute; right: 36px; bottom: 26px; }
+  </style>
+  <!-- One caption track: the key phrase of each scene (bottom centre), the source and date of each shot (bottom left),
+       and "Demo personas" from 0:22 to 2:05 (bottom right). Wording kept inside LIMITS.md and CLAIMS.md. -->
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080" class="sh" data-layout-allow-caption-zone>
+    <div id="cap-1" class="cap clip" data-start="12.5" data-duration="9.00"><span class="in">Aevum testnet · tUSD8 · Gloam's shielded pool</span></div>
+    <div id="cap-2" class="cap clip" data-start="23" data-duration="6.80"><span class="in">The payer signs, with no gas · the relayer sends</span></div>
+    <div id="cap-3" class="cap clip" data-start="31" data-duration="5.00"><span class="in">Public by design: which registered payer paid</span></div>
+    <div id="cap-4" class="cap clip" data-start="36.2" data-duration="5.40"><span class="in">Not in this transaction: who was paid, or how much</span></div>
+    <div id="cap-5" class="cap clip" data-start="43" data-duration="4.00"><span class="in">Three payments, opened in Ada's vault</span></div>
+    <div id="cap-6" class="cap clip" data-start="48" data-duration="8.60"><span class="in">Only swept payments count</span></div>
+    <div id="cap-7" class="cap clip" data-start="57.4" data-duration="6.20"><span class="in">At least 1 tUSD8 · 3 payments · 23 Nov 2026</span></div>
+    <div id="cap-8" class="cap clip" data-start="63.8" data-duration="5.40"><span class="in">For Landlord Bola · code-protected</span></div>
+    <div id="cap-9" class="cap clip" data-start="69.6" data-duration="6.60"><span class="in">Built in her browser · her notes never leave it</span></div>
+    <div id="cap-10" class="cap clip" data-start="77.6" data-duration="4.20"><span class="in">Link ready · proving took 20.5 s</span></div>
+    <div id="cap-11" class="cap clip" data-start="82.4" data-duration="4.60"><span class="in">Bola enters his name and his code</span></div>
+    <div id="cap-12" class="cap clip" data-start="92" data-duration="2.40"><span class="in">VALID: at least 1 tUSD8, from 3 payments</span></div>
+    <div id="cap-13" class="cap clip" data-start="95.6" data-duration="4.00"><span class="in">Checked by IncomeVerifier on Aevum · nothing sent</span></div>
+    <div id="cap-14" class="cap clip" data-start="100.3" data-duration="3.10"><span class="in">Ada can revoke it from Shared proofs</span></div>
+    <div id="cap-15" class="cap clip" data-start="104" data-duration="7.60"><span class="in">One transaction · Bola's page now says REVOKED</span></div>
+    <div id="cap-16" class="cap clip" data-start="112.3" data-duration="2.50"><span class="in">A fixed, published policy · no AI</span></div>
+    <div id="cap-17" class="cap clip" data-start="115" data-duration="2.80"><span class="in">Rent check: APPROVE</span></div>
+    <div id="cap-18" class="cap clip" data-start="122" data-duration="2.80"><span class="in">Revenue credit: DECLINE, every reason listed</span></div>
+    <div id="cap-19" class="cap clip" data-start="125.4" data-duration="6.20"><span class="in">npm i shaida-sdk · the same checks, against the Aevum RPC</span></div>
+    <div id="src-1" class="src clip" data-start="0" data-duration="22.00"><span class="in">Live site · captured 9 Dec 2026</span></div>
+    <div id="src-2" class="src clip" data-start="22" data-duration="8.20"><span class="in">Live run 2 · 23 Nov 2026 · Acme Studio (demo), registered payer</span></div>
+    <div id="src-3" class="src clip" data-start="30.2" data-duration="11.80"><span class="in">explorer-test.qday.info · tx 0x98c64110… (run 2) · Logs</span></div>
+    <div id="src-4" class="src clip" data-start="42" data-duration="5.20"><span class="in">Live run 2 · 23 Nov 2026 · before the sweep</span></div>
+    <div id="src-5" class="src clip" data-start="47.2" data-duration="9.80"><span class="in">Ada's vault, read live 9 Dec 2026 · run 2's three payments</span></div>
+    <div id="src-6" class="src clip" data-start="57" data-duration="43.00"><span class="in">Recorded live · 9 Dec 2026 · shaida.onrender.com</span></div>
+    <div id="src-7" class="src clip" data-start="100" data-duration="3.60"><span class="in">Live · 9 Dec 2026 · Revoke not pressed here</span></div>
+    <div id="src-8" class="src clip" data-start="103.6" data-duration="8.40"><span class="in">Live revoke · 26 Nov 2026 · tx 0x920fd1f6… · block 4139250</span></div>
+    <div id="src-9" class="src clip" data-start="112" data-duration="13.00"><span class="in">Recorded live · 9 Dec 2026 · bot recording off, nothing sent</span></div>
+    <div id="src-10" class="src clip" data-start="125" data-duration="7.00"><span class="in">Real output · 9 Dec 2026 · the 12 s npm wait is cut</span></div>
+    <div id="cap-demo" class="clip" data-start="22" data-duration="103"><span class="in">Demo personas · Aevum testnet 44005</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap-1 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 12.5);
+    tl.to("#cap-1 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 21.33);
+    tl.fromTo("#cap-2 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 23);
+    tl.to("#cap-2 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 29.63);
+    tl.fromTo("#cap-3 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 31);
+    tl.to("#cap-3 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 35.83);
+    tl.fromTo("#cap-4 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 36.2);
+    tl.to("#cap-4 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 41.43);
+    tl.fromTo("#cap-5 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 43);
+    tl.to("#cap-5 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 46.83);
+    tl.fromTo("#cap-6 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 48);
+    tl.to("#cap-6 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 56.43);
+    tl.fromTo("#cap-7 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 57.4);
+    tl.to("#cap-7 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 63.43);
+    tl.fromTo("#cap-8 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 63.8);
+    tl.to("#cap-8 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 69.03);
+    tl.fromTo("#cap-9 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 69.6);
+    tl.to("#cap-9 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 76.03);
+    tl.fromTo("#cap-10 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 77.6);
+    tl.to("#cap-10 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 81.63);
+    tl.fromTo("#cap-11 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 82.4);
+    tl.to("#cap-11 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 86.83);
+    tl.fromTo("#cap-12 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 92);
+    tl.to("#cap-12 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 93.43);
+    tl.fromTo("#cap-13 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 95.6);
+    tl.to("#cap-13 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 99.43);
+    tl.fromTo("#cap-14 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 100.3);
+    tl.to("#cap-14 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 103.23);
+    tl.fromTo("#cap-15 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 104);
+    tl.to("#cap-15 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 111.43);
+    tl.fromTo("#cap-16 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 112.3);
+    tl.to("#cap-16 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 114.63);
+    tl.fromTo("#cap-17 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 115);
+    tl.to("#cap-17 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 117.63);
+    tl.fromTo("#cap-18 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 122);
+    tl.to("#cap-18 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 124.63);
+    tl.fromTo("#cap-19 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18 }, 125.4);
+    tl.to("#cap-19 .in", { opacity: 0, duration: 0.15, ease: "power2.in" }, 131.43);
+    tl.fromTo("#src-1 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 0);
+    tl.to("#src-1 .in", { opacity: 0, duration: 0.12, ease: "power2.in" }, 21.86);
+    tl.fromTo("#src-2 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 22);
+    tl.to("#src-2 .in", { opacity: 0, duration: 0.12, ease: "power2.in" }, 30.06);
+    tl.fromTo("#src-3 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 30.2);
+    tl.to("#src-3 .in", { opacity: 0, duration: 0.12, ease: "power2.in" }, 41.86);
+    tl.fromTo("#src-4 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 42);
+    tl.to("#src-4 .in", { opacity: 0, duration: 0.12, ease: "power2.in" }, 47.06);
+    tl.fromTo("#src-5 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 47.2);
+    tl.to("#src-5 .in", { opacity: 0, duration: 0.12, ease: "power2.in" }, 56.86);
+    tl.fromTo("#src-6 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 57);
+    tl.to("#src-6 .in", { opacity: 0, duration: 0.12, ease: "power2.in" }, 99.86);
+    tl.fromTo("#src-7 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 100);
+    tl.to("#src-7 .in", { opacity: 0, duration: 0.12, ease: "power2.in" }, 103.46);
+    tl.fromTo("#src-8 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 103.6);
+    tl.to("#src-8 .in", { opacity: 0, duration: 0.12, ease: "power2.in" }, 111.86);
+    tl.fromTo("#src-9 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 112);
+    tl.to("#src-9 .in", { opacity: 0, duration: 0.12, ease: "power2.in" }, 124.86);
+    tl.fromTo("#src-10 .in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15 }, 125);
+    tl.to("#src-10 .in", { opacity: 0, duration: 0.12, ease: "power2.in" }, 131.86);
+    tl.fromTo("#cap-demo .in", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 22.1);
+    tl.to("#cap-demo .in", { opacity: 0, duration: 0.2 }, 124.7);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

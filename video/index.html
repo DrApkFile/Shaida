@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <!-- Shaida demo video (2:20). Every app frame is the live site or a live-run screenshot: see video/README.md. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Shaida's tokens (web/src/app/tokens.css, DESIGN.md) */
+      @font-face {
+        font-family: "Inter Tight";
+        src: url("assets/fonts/InterTight-Variable-latin.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+      :root {
+        --ink: #0d0d0c;
+        --ink-60: rgb(13 13 12 / 0.6);
+        --ink-12: rgb(13 13 12 / 0.12);
+        --cream: #fbf6ef;
+        --paper: #fffdf9;
+        --sage-100: #dfe9d4;
+        --sage-700: #1f7a49;
+        --lemon-100: #f4ebc6;
+        --lemon-500: #e9c22e;
+        --lemon-700: #7d6200;
+        --rose-100: #ecd6e2;
+        --rose-700: #873a86;
+        --danger: #c8402f;
+        --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 20px 40px -24px rgb(80 60 30 / 0.25);
+        --shadow-lift: 0 30px 60px -20px rgb(80 60 30 / 0.35);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--cream); }
+      body, .sh { font-family: "Inter Tight", sans-serif; color: var(--ink); }
+      .mono { font-family: "JetBrains Mono", monospace; }
+      /* the cream page with Muuve-style glows (DESIGN.md "Landing") */
+      .bg {
+        position: absolute; inset: 0;
+        background:
+          radial-gradient(900px 600px at 12% 110%, rgb(246 222 104 / 0.55), transparent 70%),
+          radial-gradient(800px 700px at 95% 0%, rgb(150 206 150 / 0.35), transparent 70%),
+          radial-gradient(700px 500px at 85% 100%, rgb(249 150 84 / 0.25), transparent 70%),
+          var(--cream);
+      }
+      .shot { position: absolute; overflow: hidden; border-radius: 28px; box-shadow: var(--shadow-lift); background: var(--paper); }
+      .shot img, .shot video { display: block; width: 100%; height: auto; }
+      .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+      .cursor { position: absolute; left: 0; top: 0; width: 34px; height: 34px; opacity: 0; z-index: 50; pointer-events: none; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.35)); }
+      .ripple { position: absolute; left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--lemon-500); background: rgb(233 194 46 / 0.25); z-index: 49; opacity: 0; }
+      .label { position: absolute; font-size: 22px; font-weight: 500; color: var(--ink-60); background: rgb(255 253 249 / 0.88); border: 1px solid var(--ink-12); border-radius: 9999px; padding: 8px 18px; }
+      .badge { position: absolute; font-size: 30px; font-weight: 600; color: var(--lemon-700); background: var(--lemon-100); border-radius: 9999px; padding: 8px 20px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="140" data-width="1920" data-height="1080">
+      <div id="s01" data-composition-id="s01" data-composition-src="compositions/s01.html" data-start="0" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s02" data-composition-id="s02" data-composition-src="compositions/s02.html" data-start="10" data-duration="12" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s03" data-composition-id="s03" data-composition-src="compositions/s03.html" data-start="22" data-duration="20" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s04" data-composition-id="s04" data-composition-src="compositions/s04.html" data-start="42" data-duration="15" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s05" data-composition-id="s05" data-composition-src="compositions/s05.html" data-start="57" data-duration="25" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s06" data-composition-id="s06" data-composition-src="compositions/s06.html" data-start="82" data-duration="18" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s07" data-composition-id="s07" data-composition-src="compositions/s07.html" data-start="100" data-duration="12" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s08" data-composition-id="s08" data-composition-src="compositions/s08.html" data-start="112" data-duration="13" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s09" data-composition-id="s09" data-composition-src="compositions/s09.html" data-start="125" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s10" data-composition-id="s10" data-composition-src="compositions/s10.html" data-start="132" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="140" data-track-index="2" data-track-kind="captions" data-width="1920" data-height="1080" style="z-index: 20"></div>
+
+      <!-- One click per cursor click on screen, one frame after the picture (scene start + the click's time). -->
+      <audio id="click-01" class="clip" data-start="46.033" data-duration="0.08" data-track-index="5" data-volume="0.55" src="assets/audio/click.wav"></audio>
+      <audio id="click-02" class="clip" data-start="61.377" data-duration="0.08" data-track-index="5" data-volume="0.55" src="assets/audio/click.wav"></audio>
+      <audio id="click-03" class="clip" data-start="63.048" data-duration="0.08" data-track-index="5" data-volume="0.55" src="assets/audio/click.wav"></audio>
+      <audio id="click-04" class="clip" data-start="64.630" data-duration="0.08" data-track-index="5" data-volume="0.55" src="assets/audio/click.wav"></audio>
+      <audio id="click-05" class="clip" data-start="69.134" data-duration="0.08" data-track-index="5" data-volume="0.55" src="assets/audio/click.wav"></audio>
+      <audio id="click-06" class="clip" data-start="83.169" data-duration="0.08" data-track-index="5" data-volume="0.55" src="assets/audio/click.wav"></audio>
+      <audio id="click-07" class="clip" data-start="84.567" data-duration="0.08" data-track-index="5" data-volume="0.55" src="assets/audio/click.wav"></audio>
+      <audio id="click-08" class="clip" data-start="86.577" data-duration="0.08" data-track-index="5" data-volume="0.55" src="assets/audio/click.wav"></audio>
+      <audio id="click-09" class="clip" data-start="94.786" data-duration="0.08" data-track-index="5" data-volume="0.55" src="assets/audio/click.wav"></audio>
+      <audio id="click-10" class="clip" data-start="112.983" data-duration="0.08" data-track-index="5" data-volume="0.55" src="assets/audio/click.wav"></audio>
+      <audio id="click-11" class="clip" data-start="118.403" data-duration="0.08" data-track-index="5" data-volume="0.55" src="assets/audio/click.wav"></audio>
+      <audio id="click-12" class="clip" data-start="119.723" data-duration="0.08" data-track-index="5" data-volume="0.55" src="assets/audio/click.wav"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
