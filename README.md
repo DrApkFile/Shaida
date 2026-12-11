@@ -1,25 +1,32 @@
 # Shaida
 
-Get paid privately in stablecoins on Aevum Testnet (chain 44005, tUSD8), then prove to a reader you name that registered
-payers paid you at least a threshold, without handing over your wallet history. A name-only link binds intent, not
-identity: anyone who has it and types the name sees the result. A code-protected link also needs an 80-bit code the
-reader made, which is not in the link; it is a shared secret, not a login. <!-- CL36 --> <!-- CL57 -->
-Links made since D35 can be revoked by their holder; every verifier then says REVOKED. Older links can't be revoked
-and verify as before. <!-- CL56 -->
-What stays hidden, and what does not, was measured by attacking the live deployment. Hidden: which receive address was
-paid, and single payment amounts unless a note is withdrawn whole. Public by design: which registered payer paid, and
-deposits and withdrawals. At today's testnet volume, timing narrows things further ([privacy audit](#privacy-what-the-audit-measured)). <!-- CL30 --> <!-- CL32 -->
+**Get paid privately in stablecoins on Aevum, then prove to one reader you name that you earn enough, without
+handing over your wallet.** <!-- CL31 --> <!-- CL36 -->
 
-**Live app: https://shaida.onrender.com** (Aevum testnet 44005; no login, no wallet needed to verify the example
-proof), checked logged out in [evidence/hosting-render.md](evidence/hosting-render.md). <!-- CL43 -->
+**Video:** https://youtu.be/_uHQsAv5W5k · **Live app:** https://shaida.onrender.com (Aevum testnet 44005, tUSD8; no
+login and no wallet to verify; checked logged out in [evidence/hosting-render.md](evidence/hosting-render.md)) ·
+**npm:** [`shaida-sdk`](https://www.npmjs.com/package/shaida-sdk) · **Judges:** [JUDGING.md](JUDGING.md) maps each
+criterion to where you can see it. <!-- CL43 --> <!-- CL59 -->
+
+A link is bound to a reader's name, or to their name and an 80-bit code they made. A name binds intent, not identity:
+anyone with a name-only link who types the name sees the result. A code is not in the link; it is a shared secret, not
+a login. <!-- CL36 --> <!-- CL57 -->
+
+The holder can revoke a link made since D35, and every verifier then says REVOKED. Older links can't be revoked and
+verify as before. <!-- CL56 -->
+
+Privacy was measured by attacking the live deployment. Hidden: which receive address was paid, and single payment
+amounts unless a note is withdrawn whole. Public by design: which registered payer paid, and deposits and
+withdrawals. At today's testnet volume, timing narrows things further ([privacy audit](#privacy-what-the-audit-measured), [LIMITS.md](LIMITS.md)). <!-- CL30 --> <!-- CL32 -->
+
 **Ceremony key:** release [`ceremony-v1`](https://github.com/DrApkFile/Shaida/releases/tag/ceremony-v1), sha256
 `cbcb06fe…`, as recorded. <!-- CL34 -->
 
 Based in part on the [Aevum Starter Kit](https://github.com/qday-io/aevum-starter-kit) (MIT, PQA Labs). Private
 payments run on [Gloam](https://github.com/gloamtrade/gloam) (MIT), a pinned submodule. Credits: [NOTICE.md](NOTICE.md). <!-- CL01 -->
 
-Judges: [PROOF_PLAN.md](PROOF_PLAN.md) has every run, check and attack in one place. `make eligibility` re-checks
-the acceptance gates against the live system, read-only ([evidence/eligibility.md](evidence/eligibility.md)). <!-- CL50 -->
+[PROOF_PLAN.md](PROOF_PLAN.md) has every run, check and attack in one place. `make eligibility` re-checks the
+acceptance gates against the live system, read-only ([evidence/eligibility.md](evidence/eligibility.md)). <!-- CL50 -->
 
 ## Status
 Every statement in this section maps to a row in [CLAIMS.md](CLAIMS.md). `make gate` fails if a statement has no row,
@@ -28,16 +35,15 @@ or cites a row that is not PROVEN. <!-- CL24 -->
 **Works today on Aevum testnet (44005):** <!-- CL33 -->
 - The stack is deployed: 16 contracts, checked against the chain. 14 of them are verified on the explorer; the other
   two are bytecode-only Poseidon libraries ([evidence/aevum-deployment.md](evidence/aevum-deployment.md)). <!-- CL03 --> <!-- CL39 -->
-- **Run 1**, driven by a script through the app's own server routes: a gasless deposit, then three vouched private
-  payments (1.5 + 1 + 0.5 tUSD8, demo personas). Then three sweeps, a ≥ 3 tUSD8 proof with the ceremony's final
-  key, VALID for "Landlord Bola", `IncomeVerifier.check` true, and an attest on chain. Every tx is linked in
-  [evidence/live-44005-run1.md](evidence/live-44005-run1.md). <!-- CL31 --> <!-- CL33 -->
+- **Run 1**, by script through the app's own server routes: a gasless deposit, three vouched private payments
+  (1.5 + 1 + 0.5 tUSD8, demo personas), three sweeps, a ≥ 3 tUSD8 proof with the final key, VALID for "Landlord
+  Bola", `IncomeVerifier.check` true, and an attest. Every tx: [evidence/live-44005-run1.md](evidence/live-44005-run1.md). <!-- CL31 --> <!-- CL33 -->
 - **Run 2**, clicked by hand by the builder on the live site in Firefox at 390 px: a gasless deposit, three vouched
   payments, one "Sweep all 3", a proof built in the browser in 16.2 s, VALID, the on-chain check and the attest
   ([evidence/live-44005-run2.md](evidence/live-44005-run2.md)). <!-- CL33 -->
-- **The underwriting bot**: no LLM, a fixed and versioned policy. On the live site it APPROVEd a proof made out to it
-  under `rent-check` and DECLINEd it under `revenue-credit`, with the same decision ids from the local CLI. It then
-  recorded the approval on chain with its own key (one attest, 267,053 gas)
+- **The underwriting bot** (no LLM; a fixed, versioned policy) APPROVEd a proof made out to it under `rent-check` and
+  DECLINEd it under `revenue-credit`; the local CLI gives the same decision ids. It recorded the approval on chain
+  with its own key (one attest, 267,053 gas)
   ([evidence/underwrite-live-44005.md](evidence/underwrite-live-44005.md)). <!-- CL47 --> <!-- CL48 -->
 - Withdrawals: run 1's three swept notes left the pool in one batch through the live site's `/app/withdraw`, driven
   by a headless browser script. Withdrawals are public and show their amounts, so the app never withdraws by itself. <!-- CL40 -->
@@ -63,8 +69,8 @@ or cites a row that is not PROVEN. <!-- CL24 -->
   [evidence/fork-gas.md](evidence/fork-gas.md). <!-- CL17 -->
 - The bot's engine, limits and pages: <!-- CL44 --> <!-- CL45 --> <!-- CL46 -->. The quick privacy fixes
   F3, F4, F5, F8 and F9 are applied, and were measured on the fork fixture. <!-- CL49 -->
-- `make gate` scans the whole git history for secrets. <!-- CL41 --> Issuer and front-running limits:
-  [LIMITS.md](LIMITS.md). <!-- CL18 --> The test count, per suite, is in [evidence/presubmit-audit.md](evidence/presubmit-audit.md). <!-- CL51 -->
+- `make gate` scans the whole git history for secrets. <!-- CL41 --> Issuer, front-running and every other limit,
+  each with its scope, reason and next step: [LIMITS.md](LIMITS.md). <!-- CL18 --> The test count, per suite, is in [evidence/presubmit-audit.md](evidence/presubmit-audit.md). <!-- CL51 -->
 - The web app's style follows the builder's Muuve project; no Muuve file is copied. <!-- CL38 -->
 
 **What failed, kept on record:** <!-- CL02 -->
@@ -78,16 +84,15 @@ or cites a row that is not PROVEN. <!-- CL24 -->
 - The privacy audit refuted two earlier pitch lines: "reveals nothing else" and "the chain shows only that a
   registered payer paid". Both stay in CLAIMS.md, marked refuted. <!-- CL30 --> <!-- CL32 -->
 
-**Not built:** on-chain bundle checks (one proof per `check`; bundles are verified off-chain), a reader code that
-authenticates the reader, a pool of relayer keys, signed bot decisions, optional payer-name disclosure, the privacy
+**Not built:** on-chain bundle checks (one proof per `check`; bundles are verified off-chain), reader authentication
+beyond a shared code, codes for the bot, a pool of relayer keys, signed bot decisions, optional payer-name disclosure, the privacy
 fixes F1, F2, F6, F7 and F10, the SDK's payer side, and mainnet. See
 [ROADMAP.md](ROADMAP.md). <!-- not-built -->
 
 ## The problem
-A freelancer paid in stablecoins who needs to show a landlord they earn enough has two bad options: share a wallet,
-which shows every payment, counterparty and balance, or send screenshots, which prove nothing. A lender or sponsor
-has the same problem in reverse. They want to know the income is real and recent, without becoming the custodian
-of someone's whole financial history.
+A freelancer paid in stablecoins who must show a landlord they earn enough can share a wallet, which shows every
+payment, counterparty and balance, or send screenshots, which prove nothing. The landlord, lender or sponsor wants
+real, recent income, without holding someone's whole financial history.
 
 **Hook:** get paid privately in stablecoins, then prove you earn enough, and show as little else as the chain allows.
 
@@ -108,8 +113,9 @@ exist. So a payer cannot claw a payment back and still have it count, and a reci
 registered payer made.
 
 ## Verify it yourself in 30 seconds
-No clone, no wallet, no key. Needs `curl`, `sha256sum` and Foundry's `cast`. Every command is read-only, and each was
-pasted into a clean `env -i` shell on 2026-11-25 (results in [evidence/presubmit-audit.md](evidence/presubmit-audit.md)).
+No clone, no wallet, no key. Needs `curl`, `sha256sum` and Foundry's `cast`. Every command is read-only. Each was
+pasted into a clean `env -i` shell on 2026-11-25 and run again on 2026-12-11, with the same results
+([evidence/presubmit-audit.md](evidence/presubmit-audit.md)). No date limit: the contract reads no expiry, and ledger roots stay known.
 
 ```bash
 # 1. The live site: its commit, the one chain it serves, its store
@@ -137,39 +143,53 @@ The attest that recorded run 1's check on chain, from the reader's wallet, emitt
 3000000, count 3)`: [0xf8c1b89b… on the explorer](https://explorer-test.qday.info/tx/0xf8c1b89b50c79f2891b254f1ca3b297e1e5bb796af64f292b72a2a28f0645441). <!-- CL31 -->
 
 ## The 60-second judge path
-All read-only: nothing is sent unless you tick the consent box and press "Record check", and you don't need to.
-Personas are demo. The same path, scripted at 390 px: `make judge-ui` ([evidence/judge-ui/](evidence/judge-ui/report-390.md)).
+Re-run on 11 Dec 2026 against the live site (commit `100d4da`) with `make judge-ui`, read-only, at 390 px
+([evidence/judge-ui/report-390.md](evidence/judge-ui/report-390.md)); the commands were pasted into a clean shell the
+same day. Nothing is sent: "Record check" is never needed. Personas are demo. Each step says until when it works as
+written; after that date the same step gives the named refusal by design ([LIMITS.md](LIMITS.md)).
 
-1. Open **https://shaida.onrender.com** and press **See a live proof (Demo)**.
-2. Type **Landlord Bola** and press **Verify**. You get **VALID**: at least 3 tUSD8 in 3 payments from registered
-   payers, 22 Nov 2026, expiring 22 Dec 2026 (what else a reader can learn: [Privacy](#privacy-what-the-audit-measured)).
-3. Press **Check on-chain**: "IncomeVerifier.check passed for 1 proof at block N. Nothing was sent."
-4. Attack it:
-   - **Another reader:** change the name to `Tenant Chidi` and press Verify. You get **WrongReader**.
-   - **Edit the threshold:** paste this into the browser console on the same page, then press Verify. You get
+1. **Run 1's link → VALID.** *Until 22 Dec 2026 10:51:58 UTC, then ProofExpired.* Open
+   **https://shaida.onrender.com**, press **See a live proof (Demo)**, type **Landlord Bola**, press **Verify**:
+   **VALID**, at least 3 tUSD8 in 3 payments from registered payers, 22 Nov 2026 (what else a reader learns:
+   [Privacy](#privacy-what-the-audit-measured)). The page also says **Name only** and **Not revocable (made before
+   revocation existed)**: the link predates both, and verifies as before.
+2. **Check on-chain.** *Same date as step 1.* Press it: "IncomeVerifier.check passed for 1 proof at block N. Nothing
+   was sent." The `cast call` in [Verify it yourself](#verify-it-yourself-in-30-seconds) runs the same check with no
+   date limit (the contract does not read the expiry).
+3. **Attack it.** *Same date as step 1.*
+   - **Another reader:** change the name to `Tenant Chidi` and press Verify: **WrongReader**.
+   - **Edit the threshold:** paste this into the browser console on the same page, then press Verify:
      **ProofInvalid**.
      ```js
      const j=JSON.parse(atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')));j.proofs[0].publicSignals[2]="4000000";location.hash=btoa(JSON.stringify(j)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
      ```
    - **Edit the expiry** (`j.expiry+=2592000` in place of the threshold edit): **ContextMismatch**.
-5. The bot: open [the bot with a sample link made out to it](https://shaida.onrender.com/underwrite?preset=rent-check#eyJ2IjoxLCJwcm9vZnMiOlt7InByb29mIjp7InBpX2EiOlsiNTQ4OTg3OTA5OTI4OTI0MjUwMzUyNTA2NjAyOTM5MTA2MzM1MzEwNDE5MjQzNjE5MDczOTI3MjI0ODQ1NDk4Mjk4Mzc3NzcyMzI4NCIsIjE2ODM0ODE4NTc0NzE0MjM2Mzk5MTU5MzAzMjU4MjQ1MzExOTkxNTY0MDIwNDM2NjM0NDg1OTAzNzUwMjM3MDQyOTc2NTYzNzgzMTczIiwiMSJdLCJwaV9iIjpbWyI2NDIyNzg1NDkyNzU2ODM2OTM2MTgzNzM0MzMyNDI2NzQyNzk0ODg5MDEyNDkzNzEwODA5ODQyMzA4MjE5ODM1MTY5OTc5OTIzNzYiLCIxNTk5MDEyNjk4MTUxNDExMDE2ODk1NzMxNzU0NDI4MzQ2NDc3NzU3MzM0Nzk1MDI5MzAxOTQ1NjU1OTU4ODIxNDYzNzk2NjA4MjI2OCJdLFsiMTYxNzMxODgzODY0ODgwODQ3NDY0MTIwODYyMTcyNTEwMDY3OTc5ODUxOTA0MTExODEwMzA5MjM5NzQ0MjI5MjU5Nzg1MzU5ODYyMDUiLCIxNDE1NjY5Mjk0OTgxMzE0MDE0NDA1MTA2MTEzNDgwNjc4NTczOTE3NjQ1MzcyMTIyODUyMDkwNzE5ODQyODg0MDA4NzMxMTA1MzA3NCJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMzcyOTMxMDcwMTQzMDUyNjI1ODQ4MzAwMDE0ODc0OTA4OTMyMDIyNjk5NjQ0MTEwODE5MTIxNjg0NDIyNjcwNjg1NDAwNDM3ODc1MCIsIjEyODY4MDI3MjI4NjA5Nzk0ODkwNTg5MDkwNzYwMDA0NTUxMjI3Mjc0NzQ5MTMxMDk0OTA3Mzk2MTQ0Njk5NTE1MjY1MTM2NjY1MDMyIiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0sInB1YmxpY1NpZ25hbHMiOlsiMTY2MjI0NjI2MjgxOTUxNDE3NzY1MDEyMjYxODQ3ODI4MjM2ODQwMjYxMDk3NTgxODkzODc5NDgyMzk5Mjg4NTY3Mzc1ODcxNzM4NiIsIjM5NjE4MTkzMDAwOTE0MDk2MDU1MzYzOTY2NzM1Mzk4MjUwNDA2MTE2OTI1MTQ1OSIsIjEwMDAwMDAiLCIzIiwiNiIsIjExIiwiMTU2MTY3OTMxNDIxMjU4MzcyMTQwNTU1ODQxMTgyNDkzNzY4OTkyODY4MTQ0MzgyMTY5MTI3NDQ5NzM5NjEyMjQyMTkxNTg2NDkzMzgiXX1dLCJyZWFkZXJJZEhhc2giOiIxMTQwNjY5ODE1OTQzOTI5NzYxOTA0NzUzNTU5OTI5MDQ5OTQxMTA4NzcyODk0MDU0MTQ2ODQyMzc1OTc1MzMxNjY3MDUxNTc3MDM5MiIsImV4cGlyeSI6IjE3OTgxNTMxOTkiLCJzYWx0IjoiMTk4MTMxMDU1NDkwNzYyNDM0NDQ1MjI0Mzk3ODQzNDEyNTc5ODM3NDE1NzIwNTUxNTk1OTUzODkwODc2Mjg5MzUxNDE0NTI5OTAifQ) and press **Ask the bot**. You get
-   **APPROVE** under `rent-check`. Pick `revenue-credit` and ask again: **DECLINE**, with BelowMinThreshold,
-   TooFewPayments and PeriodTooShort. A link made out to Bola gives **WrongReader**. The sample's APPROVE holds
-   until about 17 Dec 2026 23:00 UTC, when fewer than 7 days are left on it (ExpiresTooSoon, by design: LIMITS.md).
-6. Revocation and reader codes (D35, D36):
-   - Run 1's VALID from step 2 says **Name only: anyone with this link and the name can view it** and **Not
-     revocable (made before revocation existed)**: it predates both, and still verifies exactly as before.
-   - On **https://shaida.onrender.com/v**, press **Get a code to give the person proving to you**. A reader gives
-     this code to the person proving; their link then needs the name and the code ("Code-protected"). Shown once,
-     made in your browser, sent nowhere. Press "Done, hide it".
-   - The live revoke: Ada (demo) revoked a code-protected link made for Landlord Bola, and Bola's page said
-     **REVOKED** ([the live check](evidence/revoke-live-44005.md), with screenshots). On chain, nothing sent:
-     ```bash
-     cast call 0x3b19c8f3e2f65030ccddebec776c3be32090f2e4 "revokedAt(uint256)(uint256)" \
-       0x2c4e9e589f75d055e66379448132eb16963d94dbf4ab45d711d2e6488757df60 --rpc-url https://rpc-test.qday.info
-     # → 4139250  (the block of the revoke tx 0x920fd1f6…, sent by the relayer)
-     ```
-     That link is not published: opening it needs Bola's code. <!-- CL56 --> <!-- CL57 -->
+4. **The revoke, on chain.** *No date limit.* Ada (demo) revoked a code-protected link made for Landlord Bola, and
+   Bola's page said **REVOKED** ([the live check](evidence/revoke-live-44005.md), with screenshots). Read it, nothing
+   sent:
+   ```bash
+   cast call 0x3b19c8f3e2f65030ccddebec776c3be32090f2e4 "revokedAt(uint256)(uint256)" \
+     0x2c4e9e589f75d055e66379448132eb16963d94dbf4ab45d711d2e6488757df60 --rpc-url https://rpc-test.qday.info
+   # → 4139250  (the block of the revoke tx 0x920fd1f6…, sent by the relayer)
+   ```
+   That link is not published: opening it needs Bola's code. To see a code, press **Get a code to give the person
+   proving to you** on https://shaida.onrender.com/v (made in your browser, shown once, sent nowhere). <!-- CL56 --> <!-- CL57 -->
+5. **`npm i shaida-sdk` and the 13-line example.** *Install: no date limit. VALID until 22 Dec 2026 10:51:58 UTC,
+   then `INVALID ProofExpired`.* Needs Node 24 and npm; talks only to the Aevum RPC. <!-- CL59 -->
+   ```bash
+   mkdir shaida-try && cd shaida-try && npm init -y >/dev/null && npm i shaida-sdk
+   curl -sO https://raw.githubusercontent.com/DrApkFile/Shaida/master/examples/verify-node.mjs
+   LINK=https://shaida.onrender.com$(curl -s https://raw.githubusercontent.com/DrApkFile/Shaida/master/web/src/app/example-links.json | node -pe 'JSON.parse(require("fs").readFileSync(0))["44005"].link')
+   node verify-node.mjs "$LINK" "Landlord Bola"
+   # → VALID: at least 3 tUSD8 from 3 payments, 2026-11-22 to 2026-11-22; expires 2026-12-22T10:51:58.000Z (aevum-testnet, block …)
+   node verify-node.mjs "$LINK" "Tenant Chidi"
+   # → INVALID WrongReader: The link was made for another reader. Nothing was recorded.
+   ```
+6. **The bot sample.** *APPROVE until 17 Dec 2026 22:59:59 UTC, then DECLINE ExpiresTooSoon (rent-check needs 7 days
+   left); the link expires 24 Dec 2026 22:59:59 UTC.* Open [the bot with a sample link made out to it](https://shaida.onrender.com/underwrite?preset=rent-check#eyJ2IjoxLCJwcm9vZnMiOlt7InByb29mIjp7InBpX2EiOlsiNTQ4OTg3OTA5OTI4OTI0MjUwMzUyNTA2NjAyOTM5MTA2MzM1MzEwNDE5MjQzNjE5MDczOTI3MjI0ODQ1NDk4Mjk4Mzc3NzcyMzI4NCIsIjE2ODM0ODE4NTc0NzE0MjM2Mzk5MTU5MzAzMjU4MjQ1MzExOTkxNTY0MDIwNDM2NjM0NDg1OTAzNzUwMjM3MDQyOTc2NTYzNzgzMTczIiwiMSJdLCJwaV9iIjpbWyI2NDIyNzg1NDkyNzU2ODM2OTM2MTgzNzM0MzMyNDI2NzQyNzk0ODg5MDEyNDkzNzEwODA5ODQyMzA4MjE5ODM1MTY5OTc5OTIzNzYiLCIxNTk5MDEyNjk4MTUxNDExMDE2ODk1NzMxNzU0NDI4MzQ2NDc3NzU3MzM0Nzk1MDI5MzAxOTQ1NjU1OTU4ODIxNDYzNzk2NjA4MjI2OCJdLFsiMTYxNzMxODgzODY0ODgwODQ3NDY0MTIwODYyMTcyNTEwMDY3OTc5ODUxOTA0MTExODEwMzA5MjM5NzQ0MjI5MjU5Nzg1MzU5ODYyMDUiLCIxNDE1NjY5Mjk0OTgxMzE0MDE0NDA1MTA2MTEzNDgwNjc4NTczOTE3NjQ1MzcyMTIyODUyMDkwNzE5ODQyODg0MDA4NzMxMTA1MzA3NCJdLFsiMSIsIjAiXV0sInBpX2MiOlsiMzcyOTMxMDcwMTQzMDUyNjI1ODQ4MzAwMDE0ODc0OTA4OTMyMDIyNjk5NjQ0MTEwODE5MTIxNjg0NDIyNjcwNjg1NDAwNDM3ODc1MCIsIjEyODY4MDI3MjI4NjA5Nzk0ODkwNTg5MDkwNzYwMDA0NTUxMjI3Mjc0NzQ5MTMxMDk0OTA3Mzk2MTQ0Njk5NTE1MjY1MTM2NjY1MDMyIiwiMSJdLCJwcm90b2NvbCI6Imdyb3RoMTYiLCJjdXJ2ZSI6ImJuMTI4In0sInB1YmxpY1NpZ25hbHMiOlsiMTY2MjI0NjI2MjgxOTUxNDE3NzY1MDEyMjYxODQ3ODI4MjM2ODQwMjYxMDk3NTgxODkzODc5NDgyMzk5Mjg4NTY3Mzc1ODcxNzM4NiIsIjM5NjE4MTkzMDAwOTE0MDk2MDU1MzYzOTY2NzM1Mzk4MjUwNDA2MTE2OTI1MTQ1OSIsIjEwMDAwMDAiLCIzIiwiNiIsIjExIiwiMTU2MTY3OTMxNDIxMjU4MzcyMTQwNTU1ODQxMTgyNDkzNzY4OTkyODY4MTQ0MzgyMTY5MTI3NDQ5NzM5NjEyMjQyMTkxNTg2NDkzMzgiXX1dLCJyZWFkZXJJZEhhc2giOiIxMTQwNjY5ODE1OTQzOTI5NzYxOTA0NzUzNTU5OTI5MDQ5OTQxMTA4NzcyODk0MDU0MTQ2ODQyMzc1OTc1MzMxNjY3MDUxNTc3MDM5MiIsImV4cGlyeSI6IjE3OTgxNTMxOTkiLCJzYWx0IjoiMTk4MTMxMDU1NDkwNzYyNDM0NDQ1MjI0Mzk3ODQzNDEyNTc5ODM3NDE1NzIwNTUxNTk1OTUzODkwODc2Mjg5MzUxNDE0NTI5OTAifQ)
+   and press **Ask the bot**: **APPROVE** under `rent-check`. Pick `revenue-credit` and ask again: **DECLINE** with
+   every reason: BelowMinThreshold, TooFewPayments and PeriodTooShort, and on 11 Dec also ProofTooOld and
+   ExpiresTooSoon, as the link ages. Run 1's link sent to the bot gives **WrongReader** (it is made out to Bola). <!-- CL47 -->
 
 ## How it works
 **Boundary:** there is no AI. Shaida proves a lower bound on vouched, swept income to a named reader, and nothing
@@ -256,6 +276,7 @@ tells the reader the total to within one step.
 | Revocation acts from its block on: an attest stays a historical record, a dishonest RPC can hide it (D35) | — (by design; LIMITS.md) |
 | Timing links sweeps to payments at low volume | F6: batched, delayed sweeps, which help once other users share the window |
 | One proof per on-chain check | `IncomeVerifier.checkBundle` with the §5 bundle rules on chain |
+| Testnet stage: one attestor, one relayer key, not audited | a relayer key pool; mainnet as a new pinned network |
 | tUSD8's issuer can pause or blacklist (S9) | a trust assumption: the app names it (`TokenPaused`, `PayerBlacklisted`) before any signature |
 | The bot's APPROVE says "this proof meets the policy", not "this applicant earns this"; the bot is name-only | a reader code per lender for the bot, plus signed decisions |
 

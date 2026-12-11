@@ -10,6 +10,15 @@ Ideas not built. Nothing here is claimed anywhere else.
 The recipient could choose to show the reader the display name of the payers in the range (today the reader sees payer
 ids and can guess names against `PayerRegistered`'s name hash). Not built.
 
+## Privacy fixes not applied (D32)
+The privacy audit's fixes F3, F4, F5, F8 and F9 are applied. Not applied (DECISIONS D32 has each one's cost):
+- F1: drop the payer id from `Vouched`. Buys nothing alone (the calldata and signature still name the payer).
+- F2: a zero-knowledge "registered payer" vouch, so no payer address is sent. Needs a new vouch circuit and its own
+  ceremony, and a redeploy; worth it only once there are many registered payers.
+- F6: batched, delayed sweeps through the relayer, to break timing. Helps only when other users share the window.
+- F7: wider default proof ranges (whole weeks or months). Helps only when other people's vouches fall in the range.
+- F10: payers keep a balance in the pool, so deposits no longer bound what they paid. Operational.
+
 ## Relayer key pool
 One relayer key per process signs every relayed call (D19); a stuck nonce holds the queue. Add a pool of keys with a
 dispatcher, each key with its own nonce lane (AEVUM_INTEGRATION §4 hardening item 6).

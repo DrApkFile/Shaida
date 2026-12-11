@@ -148,6 +148,7 @@ async function main() {
     note(`/app in a fresh profile (no vault, no wallet): ${(await judge.eval(`document.querySelector("main").innerText.replace(/\\s+/g, " ")`)).slice(0, 200)}`);
     await judge.shot(shotName("09-dashboard-fresh"));
 
+    const TIMED_CODES = new Set(["ProofTooOld", "ExpiresTooSoon"]);
     const bot = [
       [botLink, "rent-check", true, "APPROVE()", "10-bot-approve"],
       [botLink, "revenue-credit", true, "DECLINE(BelowMinThreshold,TooFewPayments,PeriodTooShort)", "11-bot-decline"],
@@ -155,7 +156,9 @@ async function main() {
     ];
     for (const [link, preset, prefilled, want, shot] of bot) {
       const d = await decide(judge, link, preset, prefilled);
-      if (`${d.kind}(${d.codes})` !== want) throw new Error(`bot ${preset}: ${d.kind}(${d.codes}), expected ${want}`);
+      // ProofTooOld and ExpiresTooSoon join a DECLINE as the sample link ages (policy rules, LIMITS.md "Decisions move with time").
+      const fixedCodes = String(d.codes ?? "").split(",").filter((c) => c && !TIMED_CODES.has(c)).join(",");
+      if (`${d.kind}(${fixedCodes})` !== want) throw new Error(`bot ${preset}: ${d.kind}(${d.codes}), expected ${want} (plus any of ${[...TIMED_CODES]})`);
       note(`bot ${preset}${prefilled ? " (sample URL, form prefilled)" : ""} → ${d.kind}${d.codes ? ` (${d.codes})` : ""}: ${d.text.slice(0, 160)}`);
       await judge.shot(shotName(shot));
     }

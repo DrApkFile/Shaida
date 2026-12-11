@@ -70,3 +70,19 @@ Measured on this laptop, 2026-11-25 (Next.js 16.4.6):
   `"commit":"a756f94cfd12141220f39d9f7fccf4a3cdf1eb3e"`, chain 44005, store redis, at 2026-11-25T07:49:28Z.
 - `make eligibility` rerun against that deployment: [eligibility.md](eligibility.md) (A05 compares the live commit with
   origin/master).
+
+## Final docs pass, 2026-12-11 (before the 08:00 UTC deadline)
+Docs and the two read-only judge tools only; no app, contract or circuit change. Nothing was sent to Aevum. Live site
+at `100d4da` (`/api/health`, 01:07 UTC), Aevum block about 5,372,500.
+
+| # | Check | Result | How / detail |
+|---|---|---|---|
+| F1 | Judge path step 1–3 (run 1's link: VALID, Check on-chain, WrongReader, ProofInvalid, ContextMismatch, the README console snippet) | PASS | `make judge-ui` at 390 px: [judge-ui/report-390.md](judge-ui/report-390.md). Check on-chain passed at block 5372524 |
+| F2 | Judge path step 6 (the bot sample) | **FAILED, then FIXED** | The first `make judge-ui` today failed: revenue-credit answered DECLINE with five reasons (ProofTooOld and ExpiresTooSoon joined as the sample aged; policy rules, LIMITS.md "Decisions move with time"), and the tool expected exactly three. Kept: [judge-ui/report-390-FAILED-1796951362443.md](judge-ui/report-390-FAILED-1796951362443.md). `tools/ui-judge-live.mjs` and `tools/eligibility.mjs` (G4) now ignore those two time-based codes when comparing, and print every code. Rerun: PASS. `POST /api/underwrite` with `record:false`: rent-check APPROVE (decision `a6358250…`), revenue-credit DECLINE with five reasons (`de8d8e9b…`) |
+| F3 | Judge path step 4 (the revoke on chain) | PASS | `cast call … revokedAt(0x2c4e…df60)` → 4139250 |
+| F4 | Judge path step 5 (`npm i shaida-sdk` + the 13-line example) | PASS | In an `env -i` shell, the README block as written: npm installed `shaida-sdk@0.2.0` (registry latest), the example fetched from raw.githubusercontent.com (13 lines), run 1's link → `VALID: at least 3 tUSD8 from 3 payments, 2026-11-22 to 2026-11-22; expires 2026-12-22T10:51:58.000Z (aevum-testnet, block 5372754)`; "Tenant Chidi" → `INVALID WrongReader` |
+| F5 | README "Verify it yourself" | PASS | health as expected; both zkey hashes `cbcb06fe…09cc0a5`; `check` → `true`; edited threshold → `execution reverted: ProofInvalid` |
+| F6 | `make eligibility` | PASS | [eligibility.md](eligibility.md): A01–A08, A10, A11 and G1–G5 PASS; A09 and A12 MANUAL |
+| F7 | Date limits | PASS | From `config/underwrite-policies.json` and the links: run 1's link expires 2026-12-22 10:51:58 UTC; the bot sample expires 2026-12-24 22:59:59 UTC, and rent-check's `minDaysLeft 7` ends its APPROVE at 2026-12-17 22:59:59 UTC. `IncomeVerifier.check` reads no expiry, and Gloam's tree keeps every root known, so the `cast` checks have no date limit |
+| F8 | Lint and claims | PASS | `node tools/lint.mjs` exit 0; `node tools/check-claims.mjs`: 54 claims, 54 PROVEN, README cites 53 |
+| F9 | Links in README, JUDGING, SUBMISSION, LIMITS, ROADMAP, PROOF_PLAN | PASS, **DISCLOSED** | Every relative link and anchor resolves. External: GitHub, YouTube (oEmbed: public), the live site, `/llms.txt`, `/.well-known/agent.json` and the explorer links return 200. npmjs.com answers 403 to scripts; the registry API shows `shaida-sdk` latest 0.2.0. dorahacks.io answers 405 to scripts (not checked). The video's scene times in JUDGING.md come from video/README.md; they were not checked against the uploaded video frame by frame |

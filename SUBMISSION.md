@@ -82,8 +82,10 @@ Kene, solo. **TODO:** the DoraHacks handle (acceptance A09 is checked by hand).
 | Explorer: IncomeVerifier | https://explorer-test.qday.info/address/0xc9844a8f058be2d658c972d1d2276b13f308e1c8?tab=contract |
 | Explorer: run 1 attest | https://explorer-test.qday.info/tx/0xf8c1b89b50c79f2891b254f1ca3b297e1e5bb796af64f292b72a2a28f0645441 |
 | Explorer: bot attest | https://explorer-test.qday.info/tx/0xc2caccd4db89f8b0dccc0d67e7cf7df0491fec304248b2bc58c8fe137075a415 |
-| Judge guide | https://github.com/DrApkFile/Shaida/blob/master/PROOF_PLAN.md |
-| Video | **TODO:** link after upload (script: docs/VIDEO.md, 2:20) |
+| Judge guide | https://github.com/DrApkFile/Shaida/blob/master/PROOF_PLAN.md (date limits per step: README "The 60-second judge path") |
+| Video | https://youtu.be/_uHQsAv5W5k (script: docs/VIDEO_SCRIPT.md; scenes: video/README.md) |
+| Criteria → evidence | https://github.com/DrApkFile/Shaida/blob/master/JUDGING.md |
+| npm | https://www.npmjs.com/package/shaida-sdk |
 
 ## At a glance: judging criteria → where the answer is
 Weights from qday.io (out of 100). Ecosystem contribution is DoraHacks' extra criterion and has no weight.
@@ -101,8 +103,9 @@ Weights from qday.io (out of 100). Ecosystem contribution is DoraHacks' extra cr
 
 ## What is not built (stated on the page too)
 On-chain bundle checks, reader authentication beyond a shared code (and codes for the bot), a relayer key pool, signed bot decisions,
-payer-name disclosure, the privacy fixes F1, F2, F6, F7 and F10, and mainnet (ROADMAP.md). The payer of every payment
-is public by design, and at today's volume timing links sweeps to payments (LIMITS.md).
+payer-name disclosure, the privacy fixes F1, F2, F6, F7 and F10, the SDK's payer side, and mainnet (ROADMAP.md). The
+payer of every payment is public by design, and at today's volume timing links sweeps to payments. It is a testnet
+build, not audited, with one attestor and one relayer key. LIMITS.md gives each limit's scope, reason and next step.
 
 ## Build log (all inside the window, 2026-11-16 → 2026-12-11)
 | Dates (2026) | Commits | What |

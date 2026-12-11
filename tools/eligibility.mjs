@@ -166,7 +166,9 @@ async function main() {
       const r = await ask(l, preset);
       const d = r.body.decision;
       const got = d ? `${d.kind}${d.reasons?.length ? ` ${d.reasons.map((x) => x.code).join(",")}` : ""}` : `HTTP ${r.status}`;
-      pass(id, `bot: ${preset} → ${want}`, got === want, `${got}; decision ${d?.decisionId?.slice(0, 16) ?? "—"}…, evaluated ${d?.evaluatedAt ?? "—"}`);
+      // ProofTooOld and ExpiresTooSoon join a DECLINE as the sample link ages (policy rules, LIMITS.md "Decisions move with time").
+      const fixed = d ? `${d.kind}${d.reasons?.length ? ` ${d.reasons.map((x) => x.code).filter((c) => c !== "ProofTooOld" && c !== "ExpiresTooSoon").join(",")}` : ""}` : got;
+      pass(id, `bot: ${preset} → ${want}`, fixed === want, `${got}; decision ${d?.decisionId?.slice(0, 16) ?? "—"}…, evaluated ${d?.evaluatedAt ?? "—"}`);
     });
   }
 

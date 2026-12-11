@@ -72,7 +72,7 @@ threshold edited (`ProofInvalid`).
 | G5 | A malformed link | `https://shaida.onrender.com/v#bm90LWEtbGluaw`, any name | **ProofInvalid** ("The link is malformed …") |
 | G6 | A proof over a ledger the chain never had | the bot's final-key test fixture (`packages/shaida-underwrite/test/fixtures/final-key-link.json`) on /v | **INCONCLUSIVE UnknownRoot** (never VALID) |
 | G7 | A link made for someone else, sent to the bot | /underwrite, rent-check, paste run 1's link | **DECLINE WrongReader** |
-| G8 | A proof below a lender's policy | the bot sample under revenue-credit | **DECLINE** BelowMinThreshold, TooFewPayments, PeriodTooShort |
+| G8 | A proof below a lender's policy | the bot sample under revenue-credit | **DECLINE** BelowMinThreshold, TooFewPayments, PeriodTooShort (since 10 Dec also ProofTooOld and ExpiresTooSoon, as the link ages) |
 | G9 | Relay arbitrary calldata | `curl -X POST https://shaida.onrender.com/api/relay/sweep -d '{"to":"0x…","data":"0x…"}'` | **InputRejected** (strict schema; no route takes calldata or a target) |
 | G10 | Oversized body to the bot | `head -c 20000 /dev/zero \| tr '\0' a \| curl --data-binary @- -H 'content-type: application/json' https://shaida.onrender.com/api/underwrite` | HTTP **413** |
 
@@ -106,5 +106,5 @@ threshold ProofInvalid, bot APPROVE, DECLINE and WrongReader), against GitHub's 
 automatic check passed. A05 needs the live `/api/health` commit to equal `origin/master`, so it fails for the few
 minutes Render takes to redeploy after a push.
 
-Time-dependent: the bot sample's APPROVE turns into DECLINE ExpiresTooSoon after about 2026-12-17 23:00 UTC, and
+Time-dependent: the bot sample's APPROVE turns into DECLINE ExpiresTooSoon after 2026-12-17 22:59:59 UTC, and
 run 1's link turns ProofExpired on /v after 2026-12-22 10:51:58 UTC. Both are by design (LIMITS.md, D30).
